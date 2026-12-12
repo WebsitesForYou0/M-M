@@ -29,5 +29,22 @@ window.instinctFile = window.instinctFile || { initialRoute: "/", route: functio
   }, true);
 })();
 </script>
+<script>
+(() => {
+  const root = document.getElementById('root');
+  const update = () => {
+    for (const date of root.querySelectorAll('.dates li > bdi')) {
+      if (date.textContent !== '١٨/٧/٢٠٠٥') continue;
+      const label = date.nextElementSibling;
+      if (label && label.textContent === 'عيد ميلادك.') {
+        label.textContent = 'يوم ميلاد حببتي وكل حاجه ليا';
+      }
+    }
+  };
+  const observer = new MutationObserver(update);
+  observer.observe(root, { childList: true, subtree: true, characterData: true });
+  update();
+})();
+</script>
 </body>
 </html>
