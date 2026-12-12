@@ -13,5 +13,21 @@
 window.instinctFile = window.instinctFile || { initialRoute: "/", route: function () {} };
 </script>
 <script src="main.js"></script>
+<audio id="story-music" src="akher-habib.mp3" preload="none" loop></audio>
+<script>
+(() => {
+  const music = document.getElementById('story-music');
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || !target.closest('.film')) return;
+    if (target.closest('.end-btn')) {
+      music.pause();
+      if (music.currentTime !== 0) music.currentTime = 0;
+      return;
+    }
+    if (music.paused) music.play().catch(() => {});
+  }, true);
+})();
+</script>
 </body>
 </html>
